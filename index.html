@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>診所檢驗數據快速輸入工具</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="output-dock" aria-label="輸出操作區">
+        <div class="output-dock__inner">
+          <div class="output-dock__meta">
+            <h1 class="output-dock__title">檢驗報告小助手</h1>
+            <div class="output-dock__label-row">
+              <span id="filled-count" class="output-dock__count">已輸入 0 項</span>
+            </div>
+            <div id="output-text" class="output-dock__text is-placeholder">
+              請輸入檢驗數值，這裡會自動產生可複製的文字
+            </div>
+          </div>
+          <div class="output-dock__actions">
+            <button id="copy-button" class="button button--primary" type="button" disabled>
+              複製文字
+            </button>
+            <button id="clear-button" class="button button--secondary" type="button" disabled>
+              全部清空
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section id="common-groups" class="group-grid" aria-label="常用檢驗分組列表"></section>
+      </main>
+    </div>
+
+    <aside id="advanced-panel" class="advanced-panel" aria-hidden="true">
+      <button
+        id="advanced-backdrop"
+        class="advanced-panel__backdrop"
+        type="button"
+        tabindex="-1"
+        aria-hidden="true"
+      ></button>
+      <section
+        class="advanced-panel__sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="advanced-title"
+      >
+        <header class="advanced-panel__header">
+          <div>
+            <div class="advanced-panel__eyebrow">Advanced Labs</div>
+            <h2 id="advanced-title">進階檢驗</h2>
+            <p id="advanced-summary">可搜尋補充與細項檢驗，輸入後會同步進入下方輸出區。</p>
+          </div>
+          <button id="advanced-close" class="advanced-panel__close" type="button" aria-label="關閉進階檢驗">
+            關閉
+          </button>
+        </header>
+
+        <div class="advanced-panel__toolbar">
+          <label class="search-field" for="advanced-search">
+            <span>搜尋檢驗名稱</span>
+            <input
+              id="advanced-search"
+              class="search-field__input"
+              type="search"
+              placeholder="例如 Free T4、BUN、Sodium"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <div id="advanced-category-filters" class="filter-chips" aria-label="進階檢驗分類"></div>
+        </div>
+
+        <div class="advanced-panel__body">
+          <div id="advanced-empty" class="advanced-panel__empty" hidden>
+            找不到符合條件的檢驗項目，請調整搜尋字詞或切換分類。
+          </div>
+          <section id="advanced-groups" class="advanced-groups" aria-label="進階檢驗列表"></section>
+        </div>
+      </section>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
